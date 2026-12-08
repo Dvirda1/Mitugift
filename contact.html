@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>צור קשר והזמנות | MITUGIFT by Adi</title>
+  <meta name="description" content="שליחת בקשת הזמנה או הצעת מחיר למזכרות, מארזים ומתנות בעיצוב אישי. MITUGIFT by Adi, רחובות.">
+  <meta name="theme-color" content="#faf7f2">
+  <meta property="og:title" content="צור קשר והזמנות | MITUGIFT by Adi">
+  <meta property="og:description" content="שליחת בקשת הזמנה או הצעת מחיר למזכרות, מארזים ומתנות בעיצוב אישי. MITUGIFT by Adi, רחובות.">
+  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="assets/img/logo-512.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
+</head>
+<body data-page="contact">
+<main id="main">
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a><span>/</span><span>צור קשר</span></nav>
+      <h1>בואו נדבר</h1>
+      <p class="lead">ספרו לי על האירוע ואחזור אליכם עם רעיונות והצעת מחיר. הבקשה נשלחת אליי בוואטסאפ בצורה מסודרת.</p>
+    </div>
+  </section>
+  <section class="container contact">
+    <div class="panel" id="request">
+      <h2>בקשת הזמנה / הצעת מחיר</h2>
+      <p>המוצרים שהוספתם מהקטלוג מופיעים כאן. אפשר לשנות כמויות או להוסיף בקשות בטקסט חופשי.</p>
+      <div class="list" id="request-list"></div>
+      <form id="order-form">
+        <div class="form-grid">
+          <div class="field"><label for="o-name">שם מלא *</label><input id="o-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="o-phone">טלפון *</label><input id="o-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="o-event">סוג האירוע</label><select id="o-event" name="event" data-events><option value="">בחירה…</option></select></div>
+          <div class="field"><label for="o-date">תאריך האירוע</label><input id="o-date" name="date" type="date"></div>
+          <div class="field full"><label for="o-products">מוצרים מבוקשים <small>(אם לא הוספתם מהקטלוג)</small></label><input id="o-products" name="products" placeholder="למשל: נרות ממותגים + תגיות"></div>
+          <div class="field"><label for="o-units">כמות יחידות</label><input id="o-units" name="units" type="number" min="1" inputmode="numeric"></div>
+          <div class="field"><label for="o-budget">תקציב ליחידה (₪)</label><input id="o-budget" name="budget" type="number" min="0" inputmode="decimal"></div>
+          <div class="field"><label for="o-colors">צבעים מועדפים</label><input id="o-colors" name="colors" placeholder="למשל: לבן וזהב"></div>
+          <div class="field"><label for="o-text">שם או כיתוב למיתוג</label><input id="o-text" name="text" placeholder="למשל: נועה ויונתן 12.6"></div>
+          <div class="field full"><label for="o-notes">הערות מיוחדות</label><textarea id="o-notes" name="notes"></textarea></div>
+        </div>
+        <button class="btn btn--wa btn--block" type="submit" style="margin-top:18px"><i data-ui="wa"></i> שליחת הבקשה בוואטסאפ</button>
+        <p class="form-note">הלחיצה פותחת את וואטסאפ עם הודעה מוכנה — רק לשלוח. <button type="button" class="link" id="clear-list">ניקוי הרשימה</button></p>
+      </form>
+    </div>
+    <aside class="panel">
+      <h2>פרטי התקשרות</h2>
+      <p>הכי מהיר בוואטסאפ 💬</p>
+      <div class="info">
+        <a data-wa><i data-ui="wa"></i><span><small>וואטסאפ</small>שליחת הודעה</span></a>
+        <a data-site="instagram" target="_blank" rel="noopener"><i data-ui="ig"></i><span><small>אינסטגרם</small>@mitugift_byadi</span></a>
+        <div><i data-ui="pin"></i><span><small>אזור פעילות</small><span data-site="area"></span></span></div>
+        <div><i data-ui="truck"></i><span><small>איסוף ומשלוח</small><span data-site="delivery"></span></span></div>
+        <div><i data-ui="clock"></i><span><small>זמינות</small><span data-site="hours"></span></span></div>
+      </div>
+    </aside>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="head center"><span class="eyebrow">שאלות נפוצות</span><h2 class="title">כל מה שרציתם לדעת</h2></div>
+      <div class="faq">
+        <details><summary>כמה זמן לוקח להכין הזמנה?</summary><p>בדרך כלל 5–10 ימי עבודה מאישור העיצוב, בהתאם למוצר ולכמות. יש לכם אירוע קרוב? כתבו לי ונבדוק מה אפשר.</p></details>
+        <details><summary>אפשר לראות את העיצוב לפני ההכנה?</summary><p>בטח. לפני שמתחילים תקבלו הדמיה לאישור, ונדייק יחד עד שתהיו מרוצים.</p></details>
+        <details><summary>יש כמות מינימלית?</summary><p>בחלק מהמוצרים יש מינימום (הוא מופיע בעמוד המוצר). מתנות אישיות אפשר להזמין גם ביחידה אחת.</p></details>
+        <details><summary>אפשר להתאים מארז לתקציב שלי?</summary><p>זה בדיוק מה שאני אוהבת לעשות. ספרו לי מה האירוע, כמה יחידות ומה התקציב — ונבנה מארז שמתאים.</p></details>
+        <details><summary>איך מקבלים את ההזמנה?</summary><p>איסוף עצמי מרחובות או משלוח בתיאום מראש.</p></details>
+        <details><summary>איך משלמים?</summary><p>פרטי התשלום נשלחים לאחר אישור ההזמנה והעיצוב.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/data.js?v=10"></script>
+<script src="assets/js/main.js?v=10"></script>
+</body>
+</html>
