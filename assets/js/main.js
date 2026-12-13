@@ -388,7 +388,7 @@
       if (st.sort === "name") list.sort((a, b) => a.title.localeCompare(b.title, "he"));
       grid.innerHTML = list.map(card).join("");
       $("#result-count").textContent = list.length ? `מציג ${list.length} מוצרים` : "";
-      $("#shop-empty").innerHTML = st.fav ? `עדיין לא שמרתם מוצרים — לחצו על הלב ♡`
+      $("#shop-empty").innerHTML = st.fav ? `עדיין לא שמרתם מוצרים. לחצו על ♡ בכרטיס מוצר כדי לשמור אותו כאן. <a class="link" href="shop.html">לכל המוצרים</a>`
         : `לא מצאנו מוצר שמתאים. <a class="link" href="contact.html">בואו ניצור אותו יחד</a>`;
       $("#shop-empty").style.display = list.length ? "none" : "block";
       observe(grid);
