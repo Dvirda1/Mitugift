@@ -672,3 +672,8 @@ html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xm
 .a11y-btn.is-on::after { width: 9px; height: 9px; top: 0; right: 0; }
 .a11y { bottom: 72px; }
 @media (max-width: 560px) { .a11y-btn { bottom: 16px; left: 14px; width: 40px; height: 40px; } .a11y { bottom: 66px; } }
+
+/* FAQ: no dark frame when a question is clicked or tapped (keyboard users still get the rose outline) */
+.faq summary { -webkit-tap-highlight-color: transparent; outline: none; }
+.faq summary:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+.faq summary:focus-visible { outline: 2px solid var(--rose); outline-offset: -2px; border-radius: var(--r); }
