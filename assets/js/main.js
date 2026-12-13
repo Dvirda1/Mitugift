@@ -148,8 +148,8 @@
   const MORE = [
     ["gallery.html", "עבודות", "image", page === "gallery"],
     ["about.html", "אודות", "info", page === "about"],
-    ["contact.html", "צור קשר", "phone", page === "contact"],
     ["cart.html", "סל הקניות", "bag", page === "cart"],
+    ["contact.html", "צור קשר", "phone", page === "contact"],
     ["terms.html", "תנאי הזמנה ומשלוחים", "doc", page === "terms"]
   ];
   const logo = (cls = "") => `<a href="index.html" class="logo ${cls}" aria-label="${S.name} — לדף הבית">
