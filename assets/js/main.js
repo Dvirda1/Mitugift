@@ -230,7 +230,8 @@
         <div><h3>קטגוריות</h3><ul>${CATS.map(c => `<li><a href="shop.html?cat=${c.id}">${c.short}</a></li>`).join("")}</ul></div>
         <div><h3>באתר</h3><ul><li><a href="shop.html">כל המוצרים</a></li>${MORE.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
         <div><h3>יצירת קשר</h3><ul>
-          <li><a href="${waLink()}" target="_blank" rel="noopener">וואטסאפ: ${S.phone}</a></li>
+          <li><a href="tel:${S.phone.replace(/-/g, "")}">טלפון: <span dir="ltr">${S.phone}</span></a></li>
+          <li><a href="${waLink()}" target="_blank" rel="noopener">וואטסאפ</a></li>
           <li><a href="${S.instagram}" target="_blank" rel="noopener">אינסטגרם: ${S.instagramHandle}</a></li>
           <li>${S.area} · ${S.delivery}</li><li>${S.hours}</li></ul></div>
       </div>
@@ -323,7 +324,7 @@
   if ($("#promos")) $("#promos").innerHTML = window.PROMOS.map(pr => { const p = prodOf(pr.product); if (!p) return ""; return `
     <a href="${productUrl(p.id)}" class="poster" data-reveal>
       <div class="poster__top"><img src="${S.logo}" alt="" class="poster__logo"><span class="poster__eyebrow">${pr.eyebrow}</span></div>
-      <div class="poster__art">${art(p.icon)}</div>
+      <div class="poster__art${imgsOf(p).length ? " poster__art--photo" : ""}">${imgsOf(p).length ? media(p) : art(p.icon)}</div>
       <h3>${pr.title}</h3><p>${pr.sub}</p>
       ${p.price != null ? `<span class="poster__price"><small>החל מ־</small>${p.price}<small>₪</small></span>` : ""}
       <span class="poster__foot">${S.name} · ${S.area} · להזמנה בוואטסאפ</span></a>`; }).join("");
@@ -336,7 +337,8 @@
         <a href="${askLink(p)}" target="_blank" rel="noopener" class="btn btn--wa">${ui("wa")} לשאול על ${p.title}</a></div>
       <div class="strip">${s.more.map(prodOf).filter(Boolean).map(x => `<a href="${productUrl(x.id)}" class="strip__item">${media(x)}<span>${esc(x.title)}</span></a>`).join("")}</div>`;
   }
-  if ($("#featured")) $("#featured").innerHTML = P.filter(p => p.featured).slice(0, 8).map(card).join("");
+  const seenF = new Set(), rank = (p) => (imgsOf(p).length ? 2 : 0) + (p.featured ? 1 : 0);
+  if ($("#featured")) $("#featured").innerHTML = [...P].sort((a, b) => rank(b) - rank(a)).filter((p, _, all, k = imgsOf(p)[0]?.src) => !k || (seenF.has(k) ? false : seenF.add(k))).slice(0, 8).map(card).join("");
   if ($("#cats")) $("#cats").innerHTML = CATS.map(c => catTile(c)).join("");
   if ($("#packs")) $("#packs").innerHTML = P.filter(p => ["holidays", "teams"].includes(p.cat)).slice(0, 8).map(card).join("");
   if ($("#quotes")) $("#quotes").innerHTML = window.TESTIMONIALS.map(t => `
@@ -380,6 +382,7 @@
       const favs = FAV.get(), q = norm(st.q);
       let list = P.filter(p => (st.fav ? favs.includes(p.id) : (st.cat === "all" || p.cat === st.cat)) && (!st.event || p.events.includes(st.event)) && inPrice(p) &&
         (!q || norm(p.title + " " + p.desc + " " + p.events.join(" ") + " " + catOf(p.cat).name).includes(q)));
+      if (!st.sort || st.sort === "rec") list.sort((a, b) => (imgsOf(b).length ? 1 : 0) - (imgsOf(a).length ? 1 : 0));
       if (st.sort === "low") list.sort((a, b) => (a.price ?? 1e9) - (b.price ?? 1e9));
       if (st.sort === "high") list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
       if (st.sort === "name") list.sort((a, b) => a.title.localeCompare(b.title, "he"));
@@ -531,7 +534,7 @@
   /* ---------- Gallery ---------- */
   const gal = $("#gallery-grid");
   if (gal) {
-    const works = P.filter(p => imgsOf(p).length).flatMap(p => imgsOf(p).map((_, i) => ({ p, i })));
+    const seen = new Set(); const works = P.filter(p => imgsOf(p).length).flatMap(p => imgsOf(p).map((im, i) => ({ p, i, src: im.src }))).filter(w => !seen.has(w.src) && seen.add(w.src));
     const items = works.length ? works : P.filter(p => p.featured).map(p => ({ p, i: 0 }));
     $("#gallery-tabs").innerHTML = `<button class="tab is-active" data-cat="all">הכל</button>` + CATS.map(c => `<button class="tab" data-cat="${c.id}">${c.short}</button>`).join("");
     gal.innerHTML = items.map(({ p, i }, k) => `<figure class="work" data-cat="${p.cat}" data-k="${k}" data-reveal>
