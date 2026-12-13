@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=30">
+  <link rel="stylesheet" href="assets/css/style.css?v=31">
 </head>
 <body data-page="contact">
 <main id="main">
@@ -29,26 +29,13 @@
     </div>
   </section>
   <section class="container contact">
-    <div class="panel" id="request">
-      <h2>בקשת הזמנה / הצעת מחיר</h2>
-      <p>המוצרים שהוספתם מהקטלוג מופיעים כאן. אפשר לשנות כמויות או להוסיף בקשות בטקסט חופשי.</p>
-      <div class="list" id="request-list"></div>
-      <form id="order-form">
-        <div class="form-grid">
-          <div class="field"><label for="o-name">שם מלא *</label><input id="o-name" name="name" required autocomplete="name"></div>
-          <div class="field"><label for="o-phone">טלפון *</label><input id="o-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
-          <div class="field"><label for="o-event">סוג האירוע</label><select id="o-event" name="event" data-events><option value="">בחירה…</option></select></div>
-          <div class="field"><label for="o-date">תאריך האירוע</label><input id="o-date" name="date" type="date"></div>
-          <div class="field full"><label for="o-products">מוצרים מבוקשים <small>(אם לא הוספתם מהקטלוג)</small></label><input id="o-products" name="products" placeholder="למשל: נרות ממותגים + תגיות"></div>
-          <div class="field"><label for="o-units">כמות יחידות</label><input id="o-units" name="units" type="number" min="1" inputmode="numeric"></div>
-          <div class="field"><label for="o-budget">תקציב ליחידה (₪)</label><input id="o-budget" name="budget" type="number" min="0" inputmode="decimal"></div>
-          <div class="field"><label for="o-colors">צבעים מועדפים</label><input id="o-colors" name="colors" placeholder="למשל: לבן וזהב"></div>
-          <div class="field"><label for="o-text">שם או כיתוב למיתוג</label><input id="o-text" name="text" placeholder="למשל: נועה ויונתן 12.6"></div>
-          <div class="field full"><label for="o-notes">הערות מיוחדות</label><textarea id="o-notes" name="notes"></textarea></div>
-        </div>
-        <button class="btn btn--wa btn--block" type="submit" style="margin-top:18px"><i data-ui="wa"></i> שליחת הבקשה בוואטסאפ</button>
-        <p class="form-note">הלחיצה פותחת את וואטסאפ עם הודעה מוכנה — רק לשלוח. <button type="button" class="link" id="clear-list">ניקוי הרשימה</button></p>
-      </form>
+    <div class="panel">
+      <h2>רוצים להזמין?</h2>
+      <p>מוסיפים מוצרים לסל מהקטלוג ושולחים את ההזמנה בוואטסאפ — או פשוט כותבים לי מה מחפשים ואחזור אליכם עם רעיונות והצעת מחיר.</p>
+      <div class="visit__btns" style="margin-top:18px">
+        <a class="btn btn--wa" data-wa><i data-ui="wa"></i> כתבו לי בוואטסאפ</a>
+        <a class="btn btn--dark" href="cart.html"><i data-ui="bag"></i> לסל הקניות</a>
+      </div>
     </div>
     <aside class="panel">
       <h2>פרטי התקשרות</h2>
@@ -76,7 +63,7 @@
     </div>
   </section>
 </main>
-<script src="assets/js/data.js?v=30"></script>
-<script src="assets/js/main.js?v=30"></script>
+<script src="assets/js/data.js?v=31"></script>
+<script src="assets/js/main.js?v=31"></script>
 </body>
 </html>

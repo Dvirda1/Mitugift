@@ -125,10 +125,10 @@
   const getList = LIST.get, setList = LIST.set;
   const inList = (id) => getList().some(x => x.id === id);
   const isFav = (id) => FAV.get().includes(id);
-  const addToList = (id, qty) => {
+  const addToList = (id, qty, img = 0) => {
     const l = getList(); const p = prodOf(id); const q = Math.max(+qty || p?.minQty || 1, 1);
-    const it = l.find(x => x.id === id); if (it) it.qty = q; else l.push({ id, qty: q });
-    setList(l); toast("נוסף לרשימת ההזמנה ✓");
+    const it = l.find(x => x.id === id && (x.img || 0) === img); if (it) it.qty = q; else l.push({ id, qty: q, img });
+    setList(l); toast("נוסף לסל הקניות ✓");
     $$(".count--list").forEach(c => { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); });
   };
   const toggleFav = (id) => {
@@ -173,7 +173,7 @@
         <div class="hd__side hd__side--end">
           <a href="${waLink()}" target="_blank" rel="noopener" class="circle hd__wa" aria-label="וואטסאפ">${ui("wa")}</a>
           <a href="shop.html?fav=1" class="circle" aria-label="המועדפים שלי">${ui("heart")}<span class="count count--fav" aria-hidden="true">0</span></a>
-          <a href="contact.html#request" class="circle" aria-label="רשימת ההזמנה שלי">${ui("bag")}<span class="count count--list" aria-hidden="true">${countN}</span></a>
+          <a href="cart.html" class="circle" aria-label="סל הקניות שלי">${ui("bag")}<span class="count count--list" aria-hidden="true">${countN}</span></a>
         </div>
       </div>
       <nav class="catbar" aria-label="קטגוריות">
@@ -266,14 +266,14 @@
         <h3 class="card__title"><a href="${productUrl(p.id)}">${esc(p.title)}</a></h3>
         ${price(p)}
         <div class="card__actions">
-          <button class="btn btn--dark btn--sm${inList(p.id) ? " is-added" : ""}" data-add="${p.id}">${inList(p.id) ? "ברשימה ✓" : "הוספה להזמנה"}</button>
+          <button class="btn btn--dark btn--sm${inList(p.id) ? " is-added" : ""}" data-add="${p.id}">${inList(p.id) ? "בסל ✓" : "הוספה לסל"}</button>
           <a class="wa-mini" href="${askLink(p)}" target="_blank" rel="noopener" aria-label="שאלה בוואטסאפ על ${esc(p.title)}">${ui("wa")}</a>
         </div>
       </div></article>`;
   };
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-add]");
-    if (b) { addToList(b.dataset.add); b.classList.add("is-added"); b.textContent = "ברשימה ✓"; return; }
+    if (b) { addToList(b.dataset.add); b.classList.add("is-added"); b.textContent = "בסל ✓"; return; }
     const f = e.target.closest("[data-fav]");
     if (f) { const on = toggleFav(f.dataset.fav); $$(`[data-fav="${f.dataset.fav}"]`).forEach(x => { x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on); }); }
   });
@@ -432,12 +432,13 @@
         ["מתאים ל", p.events.join(" · ")]
       ];
       const min = p.minQty || 1;
+      let cur = Math.min(Math.max(+params.get("img") || 0, 0), Math.max(imgs.length - 1, 0));
       pdp.innerHTML = `
         <div class="pdp__gallery">
           <div class="gal">
             <span class="gal__zoom" aria-hidden="true">${ui("zoom")}</span>
-            <div id="pdp-main">${media(p, { cls: "pdp__main", badge: p.soldOut ? `<span class="media__badge media__badge--out">אזל זמנית</span>` : "" })}</div>
-            ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((_, i) => `<button data-i="${i}" class="${i ? "" : "is-active"}" aria-label="תמונה ${i + 1}">${media(p, { idx: i })}</button>`).join("")}</div>` : ""}
+            <div id="pdp-main">${media(p, { cls: "pdp__main", idx: cur, badge: p.soldOut ? `<span class="media__badge media__badge--out">אזל זמנית</span>` : "" })}</div>
+            ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((_, i) => `<button data-i="${i}" class="${i === cur ? "is-active" : ""}" aria-label="סגנון ${i + 1}">${media(p, { idx: i })}</button>`).join("")}</div>` : ""}
           </div>
         </div>
         <div class="pdp__info">
@@ -447,7 +448,7 @@
             <div class="qty"><button type="button" data-step="1" aria-label="הוספת יחידה">${ui("plus")}</button>
               <input id="qty" type="number" inputmode="numeric" min="${min}" value="${min}" aria-label="כמות">
               <button type="button" data-step="-1" aria-label="הורדת יחידה">${ui("minus")}</button></div>
-            <button class="btn btn--rose buy__add" id="pdp-add">הוספה להזמנה</button>
+            <button class="btn btn--dark buy__add" id="pdp-add">${ui("bag")} הוספה לסל</button>
           </div>
           <div class="buy buy--row">
             <a class="btn btn--line" href="${askLink(p)}" target="_blank" rel="noopener">${ui("wa")} שאלו אותי בוואטסאפ</a>
@@ -490,14 +491,15 @@
         const msg = `היי עדי! 🎁 אשמח להזמין / לקבל הצעת מחיר:\n• מוצר: ${p.title}\n• כמות: ${qty.value}\n• אירוע: ${d.event || "-"}\n• תאריך: ${d.date || "-"}\n• כיתוב: ${d.text || "-"}\n• צבעים: ${d.colors || "-"}\n• הערות: ${d.notes || "-"}\n${location.href}`;
         window.open(waLink(msg), "_blank", "noopener");
       });
-      $("#pdp-add").addEventListener("click", () => addToList(p.id, qty.value));
+      $("#pdp-add").addEventListener("click", () => addToList(p.id, qty.value, cur));
       $$(".ptabs button").forEach(b => b.addEventListener("click", () => {
         $$(".ptabs button").forEach(x => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-selected", on); });
         $$(".ptab").forEach(t => { const on = t.id === b.dataset.tab; t.classList.toggle("is-on", on); t.hidden = !on; });
       }));
       $$(".thumbs button").forEach(b => b.addEventListener("click", () => {
         $$(".thumbs button").forEach(x => x.classList.toggle("is-active", x === b));
-        $("#pdp-main").innerHTML = media(p, { cls: "pdp__main", idx: +b.dataset.i });
+        cur = +b.dataset.i;
+        $("#pdp-main").innerHTML = media(p, { cls: "pdp__main", idx: cur });
       }));
       const rel = P.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 8);
       $("#related").innerHTML = rel.map(card).join("");
@@ -507,23 +509,26 @@
 
   /* ---------- Contact: request list + order form ---------- */
   const listEl = $("#request-list");
+  const styleOf = (x) => imgsOf(prodOf(x.id)).length > 1 ? `סגנון ${(x.img || 0) + 1}` : "";
+  const itemUrl = (x) => productUrl(x.id) + (x.img ? `&img=${x.img}` : "");
   const renderList = () => {
     if (!listEl) return;
-    const l = getList().filter(x => prodOf(x.id));
-    listEl.innerHTML = l.length ? l.map(x => { const p = prodOf(x.id); return `
-      <div class="list__item">${media(p)}<div><b>${esc(p.title)}</b><small>${p.price == null ? "מחיר לפי הצעה" : `החל מ־₪${p.price} ליחידה`}</small></div>
-        <input id="q-${p.id}" type="number" min="1" value="${x.qty}" data-qty="${p.id}" aria-label="כמות עבור ${esc(p.title)}">
-        <button type="button" class="list__remove" data-remove="${p.id}" aria-label="הסרת ${esc(p.title)}">${ui("close")}</button></div>`; }).join("")
-      : `<div class="list-empty">הרשימה עדיין ריקה. אפשר להוסיף מוצרים מ<a class="link" href="shop.html">הקטלוג</a> בלחיצה על "הוספה להזמנה", או פשוט לכתוב למטה מה מחפשים.</div>`;
+    const all = getList(), l = all.map((x, k) => ({ x, k })).filter(({ x }) => prodOf(x.id));
+    listEl.innerHTML = l.length ? l.map(({ x, k }) => { const p = prodOf(x.id), st = styleOf(x); return `
+      <div class="list__item"><a href="${itemUrl(x)}" class="list__img" aria-label="${esc(p.title)}">${media(p, { idx: x.img || 0 })}</a>
+        <div><a href="${itemUrl(x)}" class="list__name"><b>${esc(p.title)}</b></a><small>${st ? st + " · " : ""}${p.price == null ? "מחיר לפי הצעה" : `החל מ־₪${p.price} ליחידה`}</small></div>
+        <input id="q-${k}" type="number" min="1" value="${x.qty}" data-qty="${k}" aria-label="כמות עבור ${esc(p.title)}">
+        <button type="button" class="list__remove" data-remove="${k}" aria-label="הסרת ${esc(p.title)}">${ui("close")}</button></div>`; }).join("")
+      : `<div class="list-empty">הסל עדיין ריק. אפשר להוסיף מוצרים מ<a class="link" href="shop.html">הקטלוג</a> בלחיצה על "הוספה לסל", או פשוט לכתוב למטה מה מחפשים.</div>`;
   };
   if (listEl) {
     renderList();
-    listEl.addEventListener("change", e => { const i = e.target.closest("[data-qty]"); if (!i) return; const l = getList(); const it = l.find(x => x.id === i.dataset.qty); if (it) it.qty = Math.max(1, +i.value || 1); setList(l); });
-    listEl.addEventListener("click", e => { const b = e.target.closest("[data-remove]"); if (!b) return; setList(getList().filter(x => x.id !== b.dataset.remove)); renderList(); });
+    listEl.addEventListener("change", e => { const i = e.target.closest("[data-qty]"); if (!i) return; const l = getList(); const it = l[+i.dataset.qty]; if (it) it.qty = Math.max(1, +i.value || 1); setList(l); });
+    listEl.addEventListener("click", e => { const b = e.target.closest("[data-remove]"); if (!b) return; setList(getList().filter((_, k) => k !== +b.dataset.remove)); renderList(); });
     const of = $("#order-form");
     of.addEventListener("submit", e => {
       e.preventDefault(); const d = Object.fromEntries(new FormData(of));
-      const items = getList().filter(x => prodOf(x.id)).map(x => `  – ${prodOf(x.id).title} × ${x.qty}`).join("\n");
+      const items = getList().filter(x => prodOf(x.id)).map(x => `  – ${prodOf(x.id).title}${styleOf(x) ? ` (${styleOf(x)})` : ""} × ${x.qty}`).join("\n");
       const msg = `היי עדי! 🎁 בקשת הזמנה מהאתר:\n• שם: ${d.name}\n• טלפון: ${d.phone}\n• סוג האירוע: ${d.event || "-"}\n• תאריך האירוע: ${d.date || "-"}\n• מוצרים:\n${items || "  –"}${d.products ? "\n  " + d.products : ""}\n• כמות יחידות: ${d.units || "-"}\n• תקציב ליחידה: ${d.budget ? "₪" + d.budget : "-"}\n• צבעים מועדפים: ${d.colors || "-"}\n• שם / כיתוב למיתוג: ${d.text || "-"}\n• הערות: ${d.notes || "-"}`;
       window.open(waLink(msg), "_blank", "noopener");
       toast("פותחים את וואטסאפ עם הבקשה ✓");
