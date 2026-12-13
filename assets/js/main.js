@@ -219,7 +219,7 @@
       <div class="ft__grid">
         <div class="ft__brand">
           <a href="index.html" class="ft__logo" aria-label="${S.name} — לדף הבית"><img src="${S.logo}" alt="" width="120" height="120"></a>
-          <h3>${S.name} · ${S.nameHe}</h3>
+          <h3>${S.name}</h3>
           <p>מזכרות, מארזים ומתנות בעיצוב אישי לכל אירוע — בצבעים שלכם, בסגנון שלכם ובתקציב שלכם. ${S.area}.</p>
           <div class="socials">
             <a href="${waLink()}" target="_blank" rel="noopener" aria-label="וואטסאפ">${ui("wa")}</a>
@@ -236,7 +236,7 @@
           <li>${S.area} · ${S.delivery}</li><li>${S.hours}</li></ul></div>
       </div>
       <div class="ft__bottom">
-        <span>© ${new Date().getFullYear()} ${S.name} · ${S.nameHe}</span>
+        <span>© ${new Date().getFullYear()} ${S.name}</span>
         <span><a href="terms.html#privacy">מדיניות פרטיות</a> · <a href="terms.html#terms">תנאי הזמנה</a> · <a href="terms.html#access">הצהרת נגישות</a></span>
       </div>
       <div class="credit">נבנה ועוצב ע״י <a href="https://wa.me/972556654987?text=${encodeURIComponent("היי דביר! ראיתי את האתר של MITUGIFT by Adi ואני רוצה גם אתר כזה 😊 אפשר לשמוע פרטים?")}" target="_blank" rel="noopener" aria-label="דביר דהרי – רוצים אתר כזה? שלחו הודעה בוואטסאפ">דביר דהרי</a></div>
