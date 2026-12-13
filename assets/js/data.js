@@ -41,6 +41,28 @@ window.SEASON = {
   icon: "menorah"
 };
 
+/* המצגת בראש דף הבית — אפשר להוסיף תמונה לכל שקופית: images: ["assets/img/slide-1.jpg"] */
+window.SLIDES = [
+  { eyebrow: "חדש בקולקציה · חנוכה", title: "מארזי חנוכה", accent: "בטאץ׳ אישי", text: "מארזים קטנים לגן, לכיתה ולצוות — עם שם, צבעים ועיצוב שמתאים בדיוק לכם.", link: "product.html?p=hanukkah", button: "למארזי חנוכה", icon: "menorah" },
+  { eyebrow: "הכי מבוקש · לאירועים", title: "מזכרות לאירועים", accent: "שהאורחים לוקחים הביתה", text: "נרות, בקבוקוני בושם, מבחנות וברכונים בעיצוב אחיד לפי הקונספט של האירוע.", link: "shop.html?cat=events", button: "למזכרות לאירועים", icon: "candle" },
+  { eyebrow: "ימי הולדת · גנים", title: "מיתוג לילדים", accent: "בשם ובצבעים שלהם", text: "חטיפים ממותגים, מארזי יום הולדת ומתנות קטנות שהילדים פשוט מתים עליהן.", link: "shop.html?cat=kids", button: "למיתוג לילדים", icon: "snack" },
+  { eyebrow: "צוותים · חברות · גננות", title: "מתנות לצוותים", accent: "בכמויות ובתקציב שלכם", text: "מארזי תודה לגננות ולמורות, ליום האישה ולחגים — ממותגים ומוקפדים.", link: "shop.html?cat=teams", button: "למתנות לצוותים", icon: "coffee" },
+  { eyebrow: "מתנה עם משמעות", title: "מתנות אישיות", accent: "עם שם, תמונה והקדשה", text: "ספלים, מנורות לילה, חולצות ומגנטים — מתנה שמרגישים שחשבו עליה.", link: "shop.html?cat=personal", button: "למתנות האישיות", icon: "frame" }
+];
+
+/* שני "פלאיירים" מתחת למצגת (מוצר + מחיר) */
+window.PROMOS = [
+  { product: "hanukkah",    eyebrow: "לחנוכה",          title: "מארזי חנוכה",  sub: "לגן, לכיתה ולצוות" },
+  { product: "teacher-box", eyebrow: "תודה מכל הלב",    title: "מארז לגננת",   sub: "ולמורה — בעיצוב אישי" }
+];
+
+/* המוצר המודגש בדף הבית */
+window.SPOTLIGHT = {
+  product: "candles", eyebrow: "הכי מבוקש", title: "נרות ממותגים לאירוע",
+  points: ["תווית בעיצוב אישי עם שמות ותאריך", "בצבעים של האירוע שלכם", "מינימום 20 יחידות · מוכן תוך 5–10 ימי עבודה"],
+  more: ["perfume", "matches", "dragee", "blessings", "tubes"]
+};
+
 window.CATEGORIES = [
   { id: "kids",     name: "מיתוג לילדים וימי הולדת", short: "מיתוג לילדים",    icon: "snack",  desc: "חטיפים ממותגים, מנורות לילה, כוסות ומארזי יום הולדת." },
   { id: "events",   name: "מזכרות לאירועים",          short: "מזכרות לאירועים", icon: "candle", desc: "נרות, בקבוקוני בושם, מבחנות וברכונים לכל שמחה." },
