@@ -372,7 +372,7 @@
     const render = () => {
       const c = catOf(st.cat);
       const name = st.fav ? "המועדפים שלי" : st.q ? `תוצאות חיפוש: ״${st.q}״` : c ? c.name : "כל המוצרים";
-      $("#shop-title").textContent = name; $("#shop-crumb").textContent = st.fav ? "המועדפים שלי" : c ? c.short : st.q ? "חיפוש" : "כל המוצרים";
+      $("#shop-title").textContent = name; $("#shop-tiles").hidden = $("#shop-bar").hidden = !!st.fav; $("#shop-crumb").textContent = st.fav ? "המועדפים שלי" : c ? c.short : st.q ? "חיפוש" : "כל המוצרים";
       document.title = `${name} | ${S.name}`;
       $("#shop-tiles").innerHTML = `<a href="shop.html" class="tile tile--all${st.cat === "all" && !st.fav && !st.q ? " is-active" : ""}" data-cat="all"><div class="media"><div class="media__ph">${ui("grid")}</div></div><div class="tile__foot"><b>הכל</b><small>${P.length} מוצרים</small></div></a>` +
         CATS.map(x => catTile(x, x.id === st.cat && !st.fav)).join("");
@@ -388,7 +388,7 @@
       if (st.sort === "name") list.sort((a, b) => a.title.localeCompare(b.title, "he"));
       grid.innerHTML = list.map(card).join("");
       $("#result-count").textContent = list.length ? `מציג ${list.length} מוצרים` : "";
-      $("#shop-empty").innerHTML = st.fav ? `עדיין לא שמרתם מוצרים. לחצו על ♡ בכרטיס מוצר כדי לשמור אותו כאן. <a class="link" href="shop.html">לכל המוצרים</a>`
+      $("#shop-empty").innerHTML = st.fav ? `עדיין לא שמרתם מוצרים — לחצו על הלב ♡`
         : `לא מצאנו מוצר שמתאים. <a class="link" href="contact.html">בואו ניצור אותו יחד</a>`;
       $("#shop-empty").style.display = list.length ? "none" : "block";
       observe(grid);
