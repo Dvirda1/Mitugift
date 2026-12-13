@@ -677,3 +677,7 @@ html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xm
 .faq summary { -webkit-tap-highlight-color: transparent; outline: none; }
 .faq summary:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 .faq summary:focus-visible { outline: 2px solid var(--rose); outline-offset: -2px; border-radius: var(--r); }
+
+/* sideways rows scroll only sideways on phones (no up/down wobble inside the row) */
+.strip, .products--scroll, .tiles--shop, .tabs, .catbar__inner, .pdp__thumbs { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.products--scroll, .strip { overscroll-behavior-y: auto; }
