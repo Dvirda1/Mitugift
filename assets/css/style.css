@@ -13,7 +13,7 @@
   --gold: #b99a65;         /* זהב עדין */
   --gold-light: #dcc293;   /* זהב על רקע כהה */
   --ink: #443a35;          /* טקסט */
-  --ink-soft: #7a6d66;
+  --ink-soft: #6c5f58;
   --dark: #3b2c2d;         /* לוחות כהים */
   --dark-2: #4b393a;
   --paper: #ffffff;
@@ -50,7 +50,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .sec { padding: clamp(40px, 6vw, 72px) 0; }
 .sec--tint { background: var(--tint); }
 h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1.2; color: var(--ink); }
-.eyebrow { display: inline-block; font-size: .86rem; font-weight: 600; color: var(--gold); margin-bottom: 6px; letter-spacing: .3px; }
+.eyebrow { display: inline-block; font-size: .86rem; font-weight: 600; color: #7a5f33; margin-bottom: 6px; letter-spacing: .3px; }
 .eyebrow--line { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .eyebrow--en { font-family: var(--font-en); font-size: 1.05rem; letter-spacing: 3px; text-transform: uppercase; }
 .title { font-size: clamp(1.55rem, 3.2vw, 2.2rem); font-weight: 800; letter-spacing: -.3px; }
@@ -68,8 +68,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1
 }
 .btn:hover { transform: translateY(-2px); }
 .btn svg { width: 20px; height: 20px; flex: none; }
-.btn--rose { background: var(--rose); color: #fff; }
-.btn--rose:hover { background: var(--rose-dark); }
+.btn--rose { background: #9a6470; color: #fff; }
+.btn--rose:hover { background: #874f5b; }
 .btn--dark { background: var(--dark); color: #fff; }
 .btn--dark:hover { background: var(--rose-dark); }
 .btn--dark.is-added { background: var(--powder); color: var(--dark); }
@@ -79,8 +79,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1
 .btn--ghost:hover { background: rgba(255,255,255,.1); }
 .btn--outline { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .btn--outline:hover { background: var(--ink); color: #fff; }
-.btn--wa { background: #2f8f55; color: #fff; }
-.btn--wa:hover { background: #26794a; }
+.btn--wa { background: #27804b; color: #fff; }
+.btn--wa:hover { background: #1f6b3e; }
 .btn--sm { min-height: 40px; padding: 7px 16px; font-size: .9rem; }
 .btn--block { width: 100%; }
 .btn--icon { width: 50px; padding: 0; flex: none; }
@@ -307,7 +307,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1
 .card:hover .media img, .card:hover .media__ph svg { transform: scale(1.05); }
 .card__body { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .card__meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.card__cat { font-size: .78rem; color: var(--gold); font-weight: 700; }
+.card__cat { font-size: .78rem; color: #7a5f33; font-weight: 700; }
 .fav { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-soft); transition: .25s; flex: none; }
 .fav svg { width: 17px; }
 .fav:hover { color: var(--rose-dark); box-shadow: inset 0 0 0 1px var(--rose); }

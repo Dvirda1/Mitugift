@@ -477,6 +477,7 @@
               </div>
               ${p.personalize?.photo ? `<p class="form-note">📷 למוצר הזה אפשר לצרף תמונה — שולחים אותה בוואטסאפ מיד אחרי הבקשה.</p>` : ""}
               <button type="submit" class="btn btn--wa btn--block" style="margin-top:16px">${ui("wa")} שליחת בקשה להזמנה בוואטסאפ</button>
+              <p class="form-note">הפרטים נשלחים בהודעת וואטסאפ ומשמשים רק לטיפול בהזמנה (<a class="link" href="terms.html#privacy">מדיניות פרטיות</a>).</p>
             </form>
           </div>
           <div class="ptab" id="t-info" role="tabpanel" hidden>
